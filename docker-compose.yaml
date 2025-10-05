@@ -1,0 +1,15 @@
+services:
+  bot:
+    build: .
+    container_name: repost-discord-bot
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN?error}
+      - DISCORD_CHANNEL_IDS=${DISCORD_CHANNEL_IDS?error}
+    volumes:
+      - ./downloads:/app/downloads/
+    init: true
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
