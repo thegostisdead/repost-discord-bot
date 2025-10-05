@@ -20,5 +20,6 @@ docker compose up -d --build
 
 - Twitter
 - Reddit
+- Instagram
 
 Feel free to open a pull request to add more!

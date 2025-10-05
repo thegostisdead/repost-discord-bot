@@ -93,7 +93,26 @@ class RedditHandler(YoutubeDlpHandler):
         return await self.do_download_original_video(url)
 
 
+class InstagramHandler(YoutubeDlpHandler):
+
+    PATTERN = re.compile(r'https?://(?:www\.)?instagram\.com/reel/\S+')
+
+    name = 'instagram'
+
+    def matches(self, message_content: str) -> bool:
+        return self.PATTERN.search(message_content) is not None
+
+    async def download_original_video(self, message_content: str) -> VideoMetadata:
+        match = self.PATTERN.search(message_content)
+        assert match is not None
+
+        url = match.group(0)
+
+        return await self.do_download_original_video(url)
+
+
 HANDLERS: List[Handler] = [
     TwitterHandler(),
     RedditHandler(),
+    InstagramHandler(),
 ]
