@@ -35,7 +35,7 @@ class YoutubeDlpHandler(Handler):
     async def do_download_original_video(self, url: str) -> VideoMetadata:
         ydl_opts = {
             # 'format': 'best',
-            'outtmpl': 'downloads/twitter/%(id)s/video.%(ext)s',
+            'outtmpl': f'downloads/{self.name}/%(id)s/video.%(ext)s',
             'quiet': False,
             'no_warnings': False,
             'verbose': True,
