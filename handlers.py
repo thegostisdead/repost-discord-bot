@@ -1,4 +1,5 @@
 
+import json
 import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
@@ -49,6 +50,24 @@ class YoutubeDlpHandler(Handler):
             info = ydl.extract_info(url, download=True)
             filename = ydl.prepare_filename(info)
             base_filename = filename.rsplit('.', 1)[0] + '.mp4'
+
+            metadata = {
+                'id': info.get('id'),
+                'url': url,
+                'title': info.get('alt_title') or info.get('title'),
+                'description': info.get('description'),
+                'uploader': info.get('uploader'),
+                'uploader_url': info.get('uploader_url'),
+                'upload_date': info.get('upload_date'),
+                'duration': info.get('duration'),
+                'view_count': info.get('view_count'),
+                'like_count': info.get('like_count'),
+                'thumbnail': info.get('thumbnail'),
+                'webpage_url': info.get('webpage_url'),
+            }
+            metadata_path = base_filename.rsplit('.', 1)[0] + '.metadata.json'
+            with open(metadata_path, 'w', encoding='utf-8') as f:
+                json.dump(metadata, f, ensure_ascii=False, indent=2)
 
             return VideoMetadata(
                 downloaded_file=base_filename,
